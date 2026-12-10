@@ -1,74 +1,81 @@
 # devrecap 海外 + 国内冷启动发布文案包（Launch Kit）
 
-> 目标：14 天内验证首笔真实美元付费（海外 Creem/Gumroad $14.9 买断）与首笔人民币付费（国内 ¥29.9 Skill / ¥99 代配）。
+> 首发目标是请每天切换多个 Git 仓库的开发者试用免费开源 CLI，看看它能否省下整理站会和周报的时间。
 
 ---
 
 ## 1. Product Hunt 首发文案
 
 - **Name**: `devrecap`
-- **Tagline (<= 60 chars)**: `Local-first daily standups & brag docs from multi-repo Git`
-- **Topics**: `Developer Tools`, `Productivity`, `Open Source`, `Artificial Intelligence`
+- **Tagline (<= 60 chars)**: `One local standup from all your Git repos`
+- **Topics**: `Developer Tools`, `Productivity`, `Open Source`
 - **Maker First Comment**:
   > Hey Product Hunt!
   >
-  > I juggle 4–6 local Git repos every day using Claude Code, Codex, and Cursor. Every evening I was burning 20 minutes digging through `git log` and half-finished branches just to write a standup or weekly update.
+  > Before writing a standup, I kept running `git log` and `git status` in each repo to remember what I’d finished and what was still open.
   >
-  > So I built **devrecap** — a zero-dependency, 100% local Python CLI + universal `SKILL.md` that works across Claude Code, Codex, Cursor, and Antigravity:
-  > - Scans multiple repos at once (commits, diff stats, uncommitted WIP files, optional notes)
-  > - Redacts common API keys/tokens/IPs before emitting anything
-  > - Outputs clean Daily Standups, Weekly Brag Docs, or JSON in English or Chinese
-  > - Zero cloud uploads, zero telemetry
+  > I built **devrecap** to pull commits and uncommitted files from multiple repos into one Markdown recap. It also produces weekly summaries or JSON and automatically masks common API keys and tokens in commit subjects and status lines.
   >
-  > The core CLI + Skill is open-source (MIT). I'm also building a $14.9 one-time Pro Pack with local AI session digest merging and automated `CLAUDE.md` pitfall extraction.
+  > It’s free and MIT-licensed. The CLI runs entirely on your machine with Python 3.9+ and Git. No extra packages or uploads.
   >
-  > Would love your feedback: what's the most annoying part of your weekly engineering recap?
+  > What still takes the longest when you write a standup across several repos?
+  >
+  > https://github.com/taobinxian/devrecap
 
 ---
 
 ## 2. Show HN / Reddit (`r/ClaudeAI`, `r/cursor`, `r/SideProject`) 帖子草稿
 
-- **Title**: `Show HN: Devrecap – Zero-dependency local CLI + SKILL.md for multi-repo daily standups and brag docs`
+- **Title**: `Show HN: Devrecap turns commits and WIP across Git repos into a standup`
 - **Body**:
-  > I built a small local-first CLI and universal `SKILL.md` (works in Claude Code, Codex, and Cursor) to stop manually reconstructing daily standups across multiple repos.
+  > I built devrecap because my standup started with the same loop every morning. Open each repo, check `git log` for what landed, then check `git status` for the work I hadn’t committed yet.
   >
-  > What it does:
-  > - Walks one or more workspace folders, grabs commits + shortstat + dirty WIP files
-  > - Merges optional local scratch notes
-  > - Runs regex secret/IP redaction locally before printing Markdown or JSON
-  > - Zero pip dependencies (pure Python 3.9+ stdlib + git), zero cloud upload
+  > `python3 -m devrecap scan --root ./projects` combines commits, diff stats, and uncommitted files into one recap. It also accepts local notes and can print JSON. It automatically masks common API keys, tokens, and IPv4 addresses in commit subjects, status lines, and notes.
   >
-  > Repo: `<GITHUB_URL>`
+  > Here’s an excerpt from the terminal output for two demo repos.
   >
-  > Curious how other multi-repo devs handle end-of-day recaps and promotion brag docs without sending private commit histories to third-party SaaS tools.
+  > ```markdown
+  > > Scanned **2** repos (**2** active) — **2** commits (`+4 / -1` lines).
+  >
+  > ## Done
+  > ### `api` (`feat/health`)
+  > - `27b1cc4` feat: add health endpoint (+2/-0, 1f)
+  > ### `web` (`fix/checkout`)
+  > - `16b3ea2` fix: prevent double submit (+2/-1, 1f)
+  >
+  > ## In Progress (Uncommitted)
+  > - `web` (1 pending): ?? checkout.test.js
+  > ```
+  >
+  > It’s free and MIT-licensed. Everything runs locally with Python 3.9+ and Git, with no extra packages or uploads.
+  >
+  > How do you keep track of unfinished work across repos when you write your standup?
+  >
+  > https://github.com/taobinxian/devrecap
 
 ---
 
 ## 3. X (Twitter) 首发短推（Build in Public）
 
-> I got tired of spending 20 min every evening reconstructing what I shipped across 5 Git repos.
+> I built devrecap to stop opening every Git repo before standup.
 >
-> Built `devrecap` in a weekend:
-> - Zero-dependency Python CLI + universal `SKILL.md` (Claude Code / Codex / Cursor)
-> - Multi-repo commits + WIP + secret redaction
-> - 100% local, zero cloud upload
-> - Outputs Standup, Weekly Brag Doc, or JSON
+> It collects commits and WIP into one Markdown recap and masks common API keys and tokens. Runs locally with just Python and Git.
 >
-> Free & MIT on GitHub: `<GITHUB_URL>`
-> (Pro pack w/ AI session digest + launchd templates: $14.9 one-time)
+> Free and MIT-licensed.
+> https://github.com/taobinxian/devrecap
 
 ---
 
-## 4. Creem / Gumroad SKU 商品页文案（$14.9 One-Time）
+## 4. Creem / Gumroad SKU 商品页文案【预留草案·待收款页上线后启用】
 
-- **Product Title**: `devrecap Pro — Local AI Coding Daily Recap & Brag Doc Pack`
+- **Product Title**: `devrecap Pro — Git Standup & Weekly Brag Doc Pack`
 - **Price**: `$14.90` (One-time payment, lifetime updates for v1.x)
 - **Refund Policy**: `14-day no-questions-asked refund`
 - **Bullet Points**:
   - Works locally with Claude Code, OpenAI Codex, Cursor, and Antigravity
-  - Turn messy multi-repo Git histories into crisp Daily Standups & Weekly Promotion Brag Docs
-  - Built-in secret/token/IP scrubber — nothing leaves your laptop
-  - Includes EN/ZH standup templates, brag-doc categorization, and macOS/Linux auto-schedule config
+  - Turn commits from several Git repos into a standup or weekly brag doc
+  - Automatically mask common API keys, tokens, and IPv4 addresses in commit subjects, status lines, and notes
+  - Includes English and Chinese standup templates and scheduling configs for macOS and Linux
 
 ---
 
